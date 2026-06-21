@@ -123,7 +123,7 @@ def chat_with_rag(cfg: Dict):
     print("\nRAG con memoria conversacional listo. Escribe 'salir' para terminar.\n")
 
     while True:
-        user_input = input("👤 Usuario: ").strip()
+        user_input = input("[Usuario]: ").strip()
         if user_input.lower() in {"salir", "exit", "quit"}:
             print("Fin de la sesión.")
             break
@@ -142,27 +142,30 @@ def chat_with_rag(cfg: Dict):
             f"Pregunta del usuario:\n{user_input}"
         )
 
-        # Agregar memoria previa si existe
-        messages = []
-        if memory:
-            memory.save_context({"input": user_input}, {"output": ""})
-            messages = memory.chat_memory.messages
+        # Enviar al modelo con reintentos automáticos ante rate limit
+        max_retries = 3
+        for attempt in range(max_retries):
+            try:
+                response = llm.invoke([HumanMessage(content=Meta_prompt)])
+                print("\n[Asistente]:\n")
+                print(response.content.strip())
+                print("-" * 80)
 
-        # Enviar al modelo
-        try:
-            response = llm.invoke([HumanMessage(content=Meta_prompt)])
-            print("\n🤖 Respuesta del asistente:\n")
-            print(response.content.strip())
-            print("-" * 80)
+                # Guardar en memoria DESPUÉS de obtener la respuesta
+                if memory:
+                    memory.save_context({"input": user_input}, {"output": response.content.strip()})
 
-            # Actualizar memoria con la respuesta
-            if memory:
-                memory.save_context({"input": user_input}, {"output": response.content.strip()})
+                time.sleep(1)
+                break
 
-            time.sleep(1)
-
-        except Exception as e:
-            print(f"Error al consultar el modelo: {e}")
+            except Exception as e:
+                err_str = str(e)
+                if "429" in err_str and attempt < max_retries - 1:
+                    print(f"Rate limit alcanzado. Esperando 35 segundos antes de reintentar ({attempt + 1}/{max_retries - 1})...")
+                    time.sleep(35)
+                else:
+                    print(f"Error al consultar el modelo: {e}")
+                    break
 
 
 # ------------------------------------------------------------

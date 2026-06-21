@@ -1,8 +1,8 @@
 {
-  "pdf_path": "/Users/orodriguez/PycharmProjects/DiplomadoIA/Anillos.pdf",
+  "pdf_path": "Anillos.pdf",
 
   "deeplake": {
-    "dataset_path": "/Users/orodriguez/PycharmProjects/DiplomadoIA/deeplake_db/anillos",
+    "dataset_path": "./deeplake_db/anillos",
     "read_only": true,
     "overwrite": true
   },
@@ -25,7 +25,7 @@
 
   "llm": {
     "api_base": "https://openrouter.ai/api/v1",
-    "model_name": "meta-llama/llama-3.3-70b-instruct",
+    "model_name": "openai/gpt-oss-20b:free",
     "temperature": 0.7
   },
 
@@ -33,8 +33,8 @@
     "type": "summary",
     "enabled": true,
     "retain_across_sessions": false,
-    "summary_model": "meta-llama/llama-3.3-70b-instruct",
-    "max_summary_length": 2000
+    "summary_model": "openai/gpt-oss-20b:free",
+    "max_summary_length": 1000
   },
 
   "system_instruction": "Eres el fan mas experto en el señor de los anillos."

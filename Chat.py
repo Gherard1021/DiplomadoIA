@@ -20,16 +20,14 @@ if not api_key:
 llm = ChatOpenAI(
     openai_api_base="https://openrouter.ai/api/v1",
     openai_api_key=os.environ["OPENAI_API_KEY"],
-    model_name="meta-llama/llama-3.3-70b-instruct",
-    temperature=0.01,
+    model_name="openai/gpt-oss-20b:free",
+    temperature=0.7,
 )
 
 # 🗨️ Bucle de chat básico
 print("💬 Chatbot Mistral vía OpenRouter (escribe 'salir' para terminar)\n")
 
-Meta_promt = """
-
-"""
+Meta_promt = "Eres un profesor y debes responder muy claramente: Pregunta:"
 Memo = ''
 while True:
     user_input = input("👤 Tú: ")
