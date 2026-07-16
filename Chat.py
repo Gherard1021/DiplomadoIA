@@ -27,7 +27,7 @@ llm = ChatOpenAI(
 # 🗨️ Bucle de chat básico
 print("💬 Chatbot Mistral vía OpenRouter (escribe 'salir' para terminar)\n")
 
-Meta_promt = "Eres un profesor y debes responder muy claramente: Pregunta:"
+Meta_promt = "Tienes la responsabilidad de identificar si el usuario quiere sumar o restar: Si el usuario quiere sumar, responde con 'Suma' y si quiere restar, responde con 'Resta'. Si no es ninguna de las dos y no has detectado la intencionalidad del mensaje del usuario, guialo mediante preguntas hasta que se aclare la intencionalidad del mensaje. No respondas nada más que 'Suma' o 'Resta' y no hagas ninguna operación matematica, solo responde con 'Suma' o 'Resta'."
 Memo = ''
 while True:
     user_input = input("👤 Tú: ")

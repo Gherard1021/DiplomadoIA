@@ -1,8 +1,14 @@
 {
-  "pdf_path": "Anillos.pdf",
-
+  "document_paths": [
+    "./docBase_HoD/README.md",
+    "./docBase_HoD/DEPLOYMENT.md",
+    "./docBase_HoD/DESIGN_SYSTEM.md",
+    "./docBase_HoD/API_DOCUMENTATION.md",
+    "./docBase_HoD/ENVIRONMENT_CONFIG.md"
+    
+  ],
   "deeplake": {
-    "dataset_path": "./deeplake_db/anillos",
+    "dataset_path": "./deeplake_db/Doc_HoD",
     "read_only": true,
     "overwrite": true
   },
@@ -14,18 +20,18 @@
   },
 
   "splitter": {
-    "chunk_size": 500,
-    "chunk_overlap": 50,
-    "separators": ["\n\n", "\n", ".", " ", ""]
+    "chunk_size": 900,
+    "chunk_overlap": 180,
+    "separators": [ "\n# ", "\n## ", "\n### ", "\n#### ", "\n",   "\n\n",   "\n- ",   "\n1. ",   "\n",   ". ",   " ",   "" ]
   },
 
   "retrieval": {
-    "k": 1
+    "k": 3
   },
 
   "llm": {
     "api_base": "https://openrouter.ai/api/v1",
-    "model_name": "openai/gpt-oss-20b:free",
+    "model_name": "nvidia/nemotron-3-ultra-550b-a55b:free",
     "temperature": 0.7
   },
 
@@ -33,9 +39,9 @@
     "type": "summary",
     "enabled": true,
     "retain_across_sessions": false,
-    "summary_model": "openai/gpt-oss-20b:free",
-    "max_summary_length": 1000
+    "summary_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "max_summary_length": 5000
   },
 
-  "system_instruction": "Eres el fan mas experto en el señor de los anillos."
+  "system_instruction": "Eres el experto en desarrollo de software que construyo la aplicacion Web para la inmobiliaria House Of Dreams. "
 }

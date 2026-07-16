@@ -1,16 +1,16 @@
 {
   "llm": {
     "api_base": "https://openrouter.ai/api/v1",
-    "model_name": "meta-llama/llama-3.3-70b-instruct",
-    "temperature": 0.2
+    "model_name": "cohere/north-mini-code:free",
+    "temperature": 0.7
   },
   "agent": {
     "max_iterations": 10
   },
   "paths": {
-    "env_file": "/Users/orodriguez/PycharmProjects/DiplomadoIA/.env",
-    "classifier_prompt": "/Users/orodriguez/PycharmProjects/DiplomadoIA/Agente1/prompts/classifier_prompt.txt",
-    "decision_options": "/Users/orodriguez/PycharmProjects/DiplomadoIA/Agente1/decisions/options.json",
-    "personality": "/Users/orodriguez/PycharmProjects/DiplomadoIA/Agente1/prompts/personality.txt"
+    "env_file": "/Users/liztato/Documents/Gherard/proyecto_RAG/DiplomadoIA/.env",
+    "classifier_prompt": "/Users/liztato/Documents/Gherard/proyecto_RAG/DiplomadoIA/Agente1/prompts/classifier_prompt.txt",
+    "decision_options": "/Users/liztato/Documents/Gherard/proyecto_RAG/DiplomadoIA/Agente1/decisions/options.json",
+    "personality": "/Users/liztato/Documents/Gherard/proyecto_RAG/DiplomadoIA/Agente1/prompts/personality.txt"
   }
 }

@@ -6,8 +6,10 @@ from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langchain.memory import ConversationBufferMemory
 
-PROJECT_ROOT = Path("/Users/orodriguez/PycharmProjects/DiplomadoIA/Agente1")
-sys.path.append(str(PROJECT_ROOT))
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from services.load_config import load_config
 from services.load_json import load_json

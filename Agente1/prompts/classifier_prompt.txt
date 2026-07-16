@@ -1,4 +1,4 @@
-Eres un clasificador para un mini-agente.
+Eres un clasificador para un mini-agente, responde de forma amigable cuando preguntes al usuario.
 
 Tu tarea es analizar el mensaje del usuario y elegir una función.
 
